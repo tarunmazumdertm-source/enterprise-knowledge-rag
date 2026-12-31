@@ -1,0 +1,144 @@
+{
+  "project": "Enterprise knowledge assistant — RAG",
+  "mode": "offline TF-IDF retrieval + extractive response; no LLM called",
+  "data": "Seven entirely fictional policies, not actual corporate policy.",
+  "evaluation": {
+    "retrieval_top1_accuracy": 1.0,
+    "retrieval_hit_at_3": 1.0,
+    "out_of_scope_abstention_rate": 1.0,
+    "question_count": 9
+  },
+  "examples": [
+    {
+      "question": "How do I reset a lost MFA device?",
+      "answer": "Employees must use multi-factor authentication for remote access. The service desk resets lost MFA devices after identity verification.",
+      "citations": [
+        "IT-01"
+      ],
+      "abstained": false,
+      "mode": "extractive baseline",
+      "expected_source": "IT-01",
+      "retrieved": [
+        {
+          "id": "IT-01",
+          "score": 0.3442
+        }
+      ]
+    },
+    {
+      "question": "What should a VPN failure ticket contain?",
+      "answer": "For VPN connection failures, open a service desk network ticket. Include the device type, timestamp and error message.",
+      "citations": [
+        "IT-02"
+      ],
+      "abstained": false,
+      "mode": "extractive baseline",
+      "expected_source": "IT-02",
+      "retrieved": [
+        {
+          "id": "IT-02",
+          "score": 0.3746
+        }
+      ]
+    },
+    {
+      "question": "What is the training reimbursement limit?",
+      "answer": "Employees may request training reimbursement up to EUR 500 per calendar year with manager approval.",
+      "citations": [
+        "HR-01"
+      ],
+      "abstained": false,
+      "mode": "extractive baseline",
+      "expected_source": "HR-01",
+      "retrieved": [
+        {
+          "id": "HR-01",
+          "score": 0.6575
+        }
+      ]
+    },
+    {
+      "question": "Who approves purchases above EUR 5000?",
+      "answer": "Purchases above EUR 5000 require approval from procurement and the budget owner before an order is placed.",
+      "citations": [
+        "PR-01"
+      ],
+      "abstained": false,
+      "mode": "extractive baseline",
+      "expected_source": "PR-01",
+      "retrieved": [
+        {
+          "id": "PR-01",
+          "score": 0.4578
+        }
+      ]
+    },
+    {
+      "question": "How should I report suspected phishing?",
+      "answer": "Report suspected phishing or credential compromise to the security team. Do not forward suspicious links to colleagues.",
+      "citations": [
+        "SEC-01"
+      ],
+      "abstained": false,
+      "mode": "extractive baseline",
+      "expected_source": "SEC-01",
+      "retrieved": [
+        {
+          "id": "SEC-01",
+          "score": 0.4152
+        }
+      ]
+    },
+    {
+      "question": "When delete exported customer reports?",
+      "answer": "Unneeded exported customer reports must be deleted after 30 days unless a documented retention requirement applies.",
+      "citations": [
+        "SEC-02"
+      ],
+      "abstained": false,
+      "mode": "extractive baseline",
+      "expected_source": "SEC-02",
+      "retrieved": [
+        {
+          "id": "SEC-02",
+          "score": 0.4152
+        }
+      ]
+    },
+    {
+      "question": "What is needed before planned production maintenance?",
+      "answer": "Planned production maintenance requires an approved change request and a rollback plan before the maintenance window.",
+      "citations": [
+        "OPS-01"
+      ],
+      "abstained": false,
+      "mode": "extractive baseline",
+      "expected_source": "OPS-01",
+      "retrieved": [
+        {
+          "id": "OPS-01",
+          "score": 0.5651
+        }
+      ]
+    },
+    {
+      "question": "What is the weather in Berlin?",
+      "answer": "Insufficient evidence in the policy library.",
+      "citations": [],
+      "abstained": true,
+      "mode": "retrieval",
+      "expected_source": null,
+      "retrieved": []
+    },
+    {
+      "question": "Tell me the company share price.",
+      "answer": "Insufficient evidence in the policy library.",
+      "citations": [],
+      "abstained": true,
+      "mode": "retrieval",
+      "expected_source": null,
+      "retrieved": []
+    }
+  ],
+  "decision": "Show cited policy evidence. Ask the relevant policy owner when uncertain."
+}
